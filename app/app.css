@@ -146,6 +146,10 @@ License:    https://www.youworkforthem.com/font-license
   box-shadow: inset 2px 0 var(--ui-primary);
 }
 
+.dark .code-steps .line.changed {
+  background: color-mix(in oklab, var(--ui-primary) 18%, transparent);
+}
+
 /* Light/dark switch (useColorModeToggle): the new theme wipes down over the old one. */
 @keyframes wipe {
   from {

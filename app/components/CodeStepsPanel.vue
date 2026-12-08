@@ -16,17 +16,26 @@ const rows = computed(() => fileRows(props.files))
 // Keyed by content, so the code fades in when the shown file changes and stays put otherwise.
 const contentKey = computed(() => `${file.value?.path}\n${file.value?.vnode.props?.code}`)
 
-// Mark the changed lines and bring the first into view. Only the code area scrolls, never the page.
+// Mark the changed lines and bring the first into view, and keep the selected file visible in the tree.
+// Only the panel's own areas scroll, never the page.
+const tree = useTemplateRef('tree')
 const scroller = useTemplateRef('scroller')
 const reducedMotion = useReducedMotion()
 function markChanges() {
   const el = scroller.value
   if (!el || !file.value) return
+  const behavior = reducedMotion.value ? 'instant' : 'smooth'
   const changed = new Set(file.value.changed)
   const lines = el.querySelectorAll<HTMLElement>('.line')
   lines.forEach((line, i) => line.classList.toggle('changed', changed.has(i)))
   const first = lines[file.value.changed[0] ?? -1]
-  el.scrollTo({ top: first ? first.offsetTop - 64 : 0, behavior: reducedMotion.value ? 'instant' : 'smooth' })
+  el.scrollTo({ top: first ? first.offsetTop - 64 : 0, behavior })
+
+  const list = tree.value
+  const row = list?.querySelector<HTMLElement>('[aria-current]')
+  if (list && row && (row.offsetTop < list.scrollTop || row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight)) {
+    list.scrollTo({ top: row.offsetTop - list.clientHeight / 2, behavior })
+  }
 }
 onMounted(markChanges)
 watch(file, () => nextTick(markChanges), { flush: 'post' })
@@ -34,10 +43,11 @@ watch(file, () => nextTick(markChanges), { flush: 'post' })
 
 <template>
   <div class="flex flex-col border border-default bg-default">
-    <div class="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] 2xl:grid-cols-[11rem_minmax(0,1fr)] 2xl:grid-rows-1">
+    <div class="grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] 2xl:grid-cols-[11rem_minmax(0,1fr)] 2xl:grid-rows-1">
       <ul
+        ref="tree"
         aria-label="Project files"
-        class="max-h-40 overflow-y-auto border-b border-default py-2 2xl:max-h-none 2xl:border-e 2xl:border-b-0"
+        class="relative max-h-40 overflow-y-auto border-b border-default py-2 lg:max-h-[30svh] 2xl:max-h-none 2xl:border-e 2xl:border-b-0"
       >
         <li
           v-for="row in rows"
