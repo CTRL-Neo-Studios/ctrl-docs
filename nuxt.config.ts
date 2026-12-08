@@ -49,6 +49,9 @@ export default defineNuxtConfig({
   },
   routeRules: {
     ...libraryRedirects,
+    // NeoGameLib's reference pages moved under `core/` in the 0.4 rewrite.
+    ...Object.fromEntries(['game-objects', 'rendering', 'collision', 'input', 'ui', 'systems']
+      .map(page => [`/neogamelib/${page}`, { redirect: { to: `/neogamelib/core/${page}`, status: 301 } }])),
     // The site used to be served under `/en`.
     '/en/getting-started/**': { redirect: { to: '/', status: 301 } },
     '/en/**': { redirect: { to: '/**', status: 301 } },
