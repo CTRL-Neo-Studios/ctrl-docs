@@ -6,6 +6,8 @@
     "build": "nuxt build --extends docus"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.100",
+    "ai": "^7.1.1",
     "better-sqlite3": "^13.2.0",
     "docus": "^5.15.1",
     "motion-v": "^2.13.0",

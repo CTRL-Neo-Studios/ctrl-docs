@@ -76,6 +76,7 @@ watch(() => route.path, () => {
         variant="ghost"
         class="w-full"
       />
+      <AskAiButton class="w-full" />
     </div>
 
     <UDropdownMenu

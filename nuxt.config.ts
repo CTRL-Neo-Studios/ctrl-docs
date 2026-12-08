@@ -31,6 +31,14 @@ export default defineNuxtConfig({
       scrollBehaviorType: 'smooth',
     },
   },
+  docus: {
+    // On when an OpenRouter key is present at build time; served by server/api/assistant.post.ts.
+    assistant: {
+      enabled: !!process.env.OPENROUTER_API_KEY,
+      apiPath: '/api/assistant',
+      model: 'qwen/qwen3.8-flash',
+    },
+  },
   content: {
     build: {
       markdown: {

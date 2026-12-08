@@ -51,5 +51,9 @@ watch(() => route.path, () => {
       class="shrink-0 border-s border-default px-5"
       variant="ghost"
     />
+    <AskAiButton
+      icon-only
+      class="shrink-0 border-s border-default px-5"
+    />
   </div>
 </template>

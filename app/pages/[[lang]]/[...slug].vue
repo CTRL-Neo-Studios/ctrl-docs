@@ -35,6 +35,10 @@ const editLink = appConfig.github
   ? `${appConfig.github.url}/edit/${appConfig.github.branch}/content/${page.value.stem}.${page.value.extension}`
   : undefined
 
+// Pages with `::code-steps` (the guides) get a wide article: the steps keep the reading
+// column and their file panel takes the space to its right. Everything else stays at reading width.
+const wide = (page.value.body as { value?: unknown[][] }).value?.some(node => node[0] === 'code-steps')
+
 useSeo({
   title,
   description,
@@ -52,10 +56,14 @@ defineOgImage('Docs', {
 <template>
   <article
     v-if="page && library"
-    class="mx-auto max-w-3xl px-5 sm:px-8 lg:px-12"
+    class="mx-auto px-5 sm:px-8 lg:px-12"
+    :class="wide ? 'max-w-6xl' : 'max-w-3xl'"
   >
     <!-- The header arrives in reading order: label, title, description, spec row, then the body (--i sets the stagger). -->
-    <div class="pt-10 pb-10 lg:pt-16">
+    <div
+      class="pt-10 pb-10 lg:pt-16"
+      :class="wide && 'max-w-2xl'"
+    >
       <p class="rise font-display text-[11px] uppercase tracking-widest text-muted">
         {{ library.index }} {{ library.title }}<template v-if="section">
           / {{ section }}
@@ -136,12 +144,16 @@ defineOgImage('Docs', {
 
     <div
       class="rise"
+      :class="wide && '[&>*>*:not(.code-steps)]:max-w-2xl'"
       style="--i: 4"
     >
       <ContentRenderer :value="page" />
     </div>
 
-    <nav class="mt-20 mb-16 grid gap-px border border-default bg-(--ui-border) sm:grid-cols-2">
+    <nav
+      class="mt-20 mb-16 grid gap-px border border-default bg-(--ui-border) sm:grid-cols-2"
+      :class="wide && 'max-w-2xl'"
+    >
       <NuxtLink
         v-if="prev"
         :to="prev.path"

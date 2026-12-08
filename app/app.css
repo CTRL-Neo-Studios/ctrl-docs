@@ -132,6 +132,20 @@ License:    https://www.youworkforthem.com/font-license
   animation: pop 250ms var(--ease-out);
 }
 
+/* Code steps (CodeStepsPanel): code keeps its lines and scrolls sideways; the step's changed lines carry a crimson rule. */
+.code-steps pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
+.code-steps .line.changed {
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  background: color-mix(in oklab, var(--ui-primary) 10%, transparent);
+  box-shadow: inset 2px 0 var(--ui-primary);
+}
+
 /* Light/dark switch (useColorModeToggle): the new theme wipes down over the old one. */
 @keyframes wipe {
   from {

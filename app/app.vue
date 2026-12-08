@@ -24,6 +24,9 @@ const { data: searchFiles } = useLazyAsyncData('search', () => queryCollectionSe
 const { toggle: toggleColorMode } = useColorModeToggle()
 defineShortcuts({ d: toggleColorMode })
 
+// Docus's chat panel (Ctrl/⌘ I). Absent unless the site was built with an OpenRouter key.
+const { isEnabled: isAssistantEnabled } = useAssistant()
+
 // Shared by every motion-v animation. CSS motion uses the same curve as --ease-out.
 const transition = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }
 </script>
@@ -37,9 +40,18 @@ const transition = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }
     >
       <NuxtLoadingIndicator color="var(--ui-primary)" />
 
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
+      <!-- The assistant panel docks on the right and narrows the page instead of covering it. -->
+      <div class="flex">
+        <div class="min-w-0 flex-1">
+          <NuxtLayout>
+            <NuxtPage />
+          </NuxtLayout>
+        </div>
+
+        <ClientOnly v-if="isAssistantEnabled">
+          <LazyAssistantPanel />
+        </ClientOnly>
+      </div>
 
       <!-- No theme commands in search: the toggle and the `d` key switch themes through the wipe. -->
       <LazyUContentSearch

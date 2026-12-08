@@ -3,6 +3,7 @@
 // The raw Markdown twin of every page and the MCP endpoint are served by Docus.
 const route = useRoute()
 const { origin } = useRequestURL()
+const assistant = useAssistant()
 
 const rawPath = computed(() => `/raw${route.path}.md`)
 const rawUrl = computed(() => origin + rawPath.value)
@@ -25,6 +26,7 @@ const items = computed(() => [
     { label: 'Open in Claude', icon: 'i-simple-icons:anthropic', to: `https://claude.ai/new?q=${prompt.value}`, target: '_blank' },
   ],
   [
+    ...(assistant.isEnabled.value ? [{ label: 'Explain with AI', icon: 'i-lucide-sparkles', onSelect: () => assistant.open(`Explain the page ${route.path}`, true) }] : []),
     { label: 'Copy MCP server URL', icon: 'i-lucide-link', onSelect: () => copy(`${origin}/mcp`) },
   ],
 ])
