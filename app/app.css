@@ -1,27 +1,73 @@
+/*!
+Font:       TRT Terminal Mono (Regular, Medium, Bold), served from /fonts
+URL:        https://youworkforthem.com/font/T32412/trt-terminal-mono
+Foundry:    truetype.lab, https://youworkforthem.com/designer/2171/truetype-lab
+Version:    18
+License:    https://www.youworkforthem.com/font-license
+            The WebFont(s) listed in this document must follow the YouWorkForThem
+            WebFont license rules. All other parties are strictly restricted
+            from using the WebFonts(s) listed without a purchased license.
+            All details above must always remain unaltered and visible in your CSS.
+*/
+
 @theme {
-  --font-sans: 'Geist', sans-serif;
+  --font-sans: 'Inter', sans-serif;
   --font-mono: 'Geist Mono', monospace;
+  /* Index numerals and labels only; prose stays in Inter and code in Geist Mono. */
+  --font-display: 'TRT Terminal Mono', 'Geist Mono', monospace;
+}
+
+@theme static {
+  /* Prism's brand palette, sampled from the V2 cube */
+  --color-crimson-50: #fff1f1;
+  --color-crimson-100: #ffe0e0;
+  --color-crimson-200: #ffc6c6;
+  --color-crimson-300: #ff9e9e;
+  --color-crimson-400: #ff6666;
+  --color-crimson-500: #fd3535;
+  --color-crimson-600: #eb1717;
+  --color-crimson-700: #c60f0f;
+  --color-crimson-800: #a31111;
+  --color-crimson-900: #871515;
+  --color-crimson-950: #4a0505;
+
+  /* Secondary, built around Stack Overflow orange (#F48024) */
+  --color-signal-50: #fff6ec;
+  --color-signal-100: #ffead3;
+  --color-signal-200: #fdd1a6;
+  --color-signal-300: #fab06f;
+  --color-signal-400: #f7963f;
+  --color-signal-500: #f48024;
+  --color-signal-600: #e0650f;
+  --color-signal-700: #ba4c0e;
+  --color-signal-800: #943d13;
+  --color-signal-900: #783413;
+  --color-signal-950: #411807;
 }
 
 :root {
-  --ui-radius: 0.5rem;
-  --ui-primary: black;
+  --ui-radius: 0rem;
+  /* No header: sticky elements and anchor offsets start at the top edge. */
+  --ui-header-height: 0px;
 }
 
 :root, .light {
+  --ui-bg: var(--ui-color-neutral-50);
   --ui-bg-muted: var(--ui-color-neutral-100);
   --ui-bg-elevated: var(--ui-color-neutral-100);
   --ui-bg-accented: var(--ui-color-neutral-200);
-  --ui-text: var(--ui-color-neutral-900);
-  --ui-text-highlighted: var(--ui-color-neutral-950);
+  --ui-text-inverted: var(--ui-color-neutral-50);
+  --ui-primary: var(--ui-color-primary-600);
 }
 
 .dark {
-  --ui-bg: var(--ui-color-neutral-950);
+  --ui-bg: #050505;
   --ui-bg-muted: var(--ui-color-neutral-900);
   --ui-bg-elevated: var(--ui-color-neutral-900);
   --ui-bg-accented: var(--ui-color-neutral-800);
-  --ui-text: var(--ui-color-neutral-100);
   --ui-text-highlighted: var(--ui-color-neutral-50);
-  --ui-primary: white;
+  --ui-text-inverted: var(--ui-color-neutral-900);
+  --ui-bg-inverted: var(--ui-color-neutral-50);
+  --ui-border-inverted: var(--ui-color-neutral-50);
+  --ui-primary: var(--ui-color-primary-500);
 }

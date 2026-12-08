@@ -1,0 +1,5 @@
+title: Tauri SQLite ORM
+icon: i-lucide-database
+tagline: Drizzle-like, type-safe ORM for Tauri v2's SQLite plugin.
+language: TypeScript
+repo: https://github.com/Type-32/tauri-sqlite-orm

@@ -1,0 +1,5 @@
+title: NeoGameLib
+icon: i-lucide-gamepad-2
+tagline: Prefab framework for MonoGame with GameObjects, collision, cameras, UI and input.
+language: C#
+repo: https://github.com/CTRL-Neo-Studios/NeoGameLib

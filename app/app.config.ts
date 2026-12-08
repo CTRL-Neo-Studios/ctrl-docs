@@ -1,60 +1,70 @@
+// Shared by the prose label styles below: Terminal Mono, small caps-style labels.
+const label = 'font-display text-[11px] uppercase tracking-widest'
+
 export default defineAppConfig({
-  header: {
-    title: "CTRL Docs",
-  },
   ui: {
     colors: {
-      neutral: "neutral",
+      primary: 'crimson',
+      secondary: 'signal',
+      neutral: 'zinc',
     },
-    input: {
-      defaultVariants: {
-        variant: "subtle",
+    prose: {
+      h2: {
+        slots: {
+          base: 'text-xl font-semibold tracking-tight mt-16 mb-5 pt-6 border-t border-default',
+          leading: 'top-7',
+        },
       },
-    },
-    select: {
-      defaultVariants: {
-        variant: "subtle",
+      h3: {
+        slots: {
+          base: 'text-base font-semibold mt-10 mb-3',
+        },
       },
-    },
-    textarea: {
-      defaultVariants: {
-        variant: "subtle",
+      h4: {
+        slots: {
+          base: 'text-sm font-semibold mt-8 mb-2',
+        },
       },
-    },
-    selectMenu: {
-      defaultVariants: {
-        variant: "subtle",
+      a: {
+        base: 'border-primary/40 hover:border-primary',
       },
-    },
-    inputMenu: {
-      defaultVariants: {
-        variant: "subtle",
+      ul: {
+        base: 'list-[square] marker:text-dimmed',
       },
-    },
-    inputNumber: {
-      defaultVariants: {
-        variant: "subtle",
+      ol: {
+        base: 'marker:font-display marker:text-dimmed',
       },
-    },
-    inputTags: {
-      defaultVariants: {
-        variant: "subtle",
+      hr: {
+        base: 'my-14',
       },
-    },
-    inputDate: {
-      defaultVariants: {
-        variant: "subtle",
+      pre: {
+        slots: {
+          header: 'bg-elevated/40 py-2',
+          filename: `${label} text-muted`,
+        },
       },
-    },
-    inputTime: {
-      defaultVariants: {
-        variant: "subtle",
+      codeGroup: {
+        slots: {
+          list: 'p-0 gap-0 bg-elevated/40',
+          indicator: 'inset-y-auto bottom-0 h-px bg-primary shadow-none',
+          trigger: `${label} px-4 py-2.5 hover:bg-transparent text-muted`,
+        },
       },
-    },
-    pinInput: {
-      defaultVariants: {
-        variant: "subtle",
+      callout: {
+        slots: {
+          base: 'border-s-2',
+        },
+      },
+      field: {
+        slots: {
+          name: 'text-highlighted',
+          type: 'bg-transparent px-0 text-muted',
+          required: `${label} bg-transparent px-0 text-primary`,
+        },
+      },
+      th: {
+        base: `${label} font-normal text-muted bg-elevated/40`,
       },
     },
   },
-});
+})

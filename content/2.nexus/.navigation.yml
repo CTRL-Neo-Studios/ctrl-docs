@@ -1,0 +1,5 @@
+title: Nexus
+icon: i-lucide-server
+tagline: Go backend for blogs, comments, files and photos.
+language: Go
+repo: https://github.com/CRTL-Prototype-Studios/Nexus
