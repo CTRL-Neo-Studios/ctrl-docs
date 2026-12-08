@@ -12,7 +12,8 @@
     "nitro": "3.0.261103-rc",
     "nuxt": "^4.7.1",
     "nuxt-studio": "1.8.2",
-    "satori": "^0.64.3"
+    "satori": "^0.64.3",
+    "shaders": "^5.0.1"
   },
   "trustedDependencies": [
     "@parcel/watcher",

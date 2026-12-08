@@ -20,6 +20,17 @@ export default defineNuxtConfig({
   site: {
     name: 'CTRL Docs',
   },
+  app: {
+    // The leaving view fades (`.page-leave-*` in app.css); the arriving one animates its own blocks.
+    pageTransition: { name: 'page', mode: 'out-in' },
+    layoutTransition: { name: 'page', mode: 'out-in' },
+  },
+  router: {
+    options: {
+      // Jumping to a section of the current page scrolls there instead of cutting.
+      scrollBehaviorType: 'smooth',
+    },
+  },
   content: {
     build: {
       markdown: {

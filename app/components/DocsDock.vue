@@ -25,11 +25,20 @@ watch(() => route.path, () => {
         type="button"
         class="flex min-w-0 flex-1 items-center gap-3 px-5 text-start"
       >
-        <span class="font-display text-xs text-primary">{{ indexLabel(pageNumber) }}/{{ indexLabel(library?.pages.length ?? 0) }}</span>
-        <span class="truncate text-sm text-highlighted">{{ current?.title }}</span>
+        <span class="flex shrink-0 font-display text-xs text-primary">
+          <RollText
+            :value="indexLabel(pageNumber)"
+            class="inline-block"
+          />/{{ indexLabel(library?.pages.length ?? 0) }}
+        </span>
+        <RollText
+          :value="current?.title ?? ''"
+          class="block min-w-0 text-sm text-highlighted"
+        />
         <UIcon
           name="i-lucide-chevron-up"
-          class="ms-auto size-4 shrink-0 text-dimmed"
+          class="ms-auto size-4 shrink-0 text-dimmed transition-transform"
+          :class="{ 'rotate-180': open }"
         />
       </button>
 

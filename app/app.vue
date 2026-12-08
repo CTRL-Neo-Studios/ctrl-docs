@@ -2,7 +2,6 @@
 // Replaces Docus's app shell: no header, no footer. Layouts own the chrome.
 const { seo } = useAppConfig()
 const site = useSiteConfig()
-useDocusShortcuts()
 
 useHead({
   htmlAttrs: { lang: 'en' },
@@ -19,18 +18,35 @@ useSeoMeta({
 
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'))
 provide('navigation', navigation)
+
+const { data: searchFiles } = useLazyAsyncData('search', () => queryCollectionSearchSections('docs'), { server: false })
+
+const { toggle: toggleColorMode } = useColorModeToggle()
+defineShortcuts({ d: toggleColorMode })
+
+// Shared by every motion-v animation. CSS motion uses the same curve as --ease-out.
+const transition = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }
 </script>
 
 <template>
   <UApp>
-    <NuxtLoadingIndicator color="var(--ui-primary)" />
+    <!-- reduced-motion="user": people who ask for less motion get state changes without movement. -->
+    <MotionConfig
+      :transition="transition"
+      reduced-motion="user"
+    >
+      <NuxtLoadingIndicator color="var(--ui-primary)" />
 
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
 
-    <ClientOnly>
-      <AppSearch :navigation="navigation ?? undefined" />
-    </ClientOnly>
+      <!-- No theme commands in search: the toggle and the `d` key switch themes through the wipe. -->
+      <LazyUContentSearch
+        :files="searchFiles"
+        :navigation="navigation ?? undefined"
+        :color-mode="false"
+      />
+    </MotionConfig>
   </UApp>
 </template>

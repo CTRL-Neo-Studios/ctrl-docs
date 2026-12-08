@@ -71,3 +71,92 @@ License:    https://www.youworkforthem.com/font-license
   --ui-border-inverted: var(--ui-color-neutral-50);
   --ui-primary: var(--ui-color-primary-500);
 }
+
+/* ── Motion ────────────────────────────────────────────────────────────────
+   One curve for everything that moves. Nuxt UI's own overlays (menus, modal,
+   drawer) read --ease-out too, so they follow it. Nothing here is linear. */
+@theme {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-timing-function: var(--ease-out);
+  --default-transition-duration: 200ms;
+}
+
+/* Entrances are CSS, not script: they start with the first paint and need no JavaScript.
+   Set --i on siblings to stagger them. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.rise {
+  animation: rise 500ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.fade {
+  animation: fade 400ms var(--ease-out) both;
+}
+
+/* Page and layout changes: the old view fades out, the new one arrives through its .rise blocks. */
+.page-leave-active {
+  transition: opacity 120ms var(--ease-in);
+}
+
+.page-leave-to {
+  opacity: 0;
+}
+
+/* Switching code tabs, and the icon a button swaps to once it has copied. */
+[role='tabpanel'][data-state='active'] {
+  animation: fade 250ms var(--ease-out);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+.i-lucide\:copy-check {
+  animation: pop 250ms var(--ease-out);
+}
+
+/* Light/dark switch (useColorModeToggle): the new theme wipes down over the old one. */
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: wipe 450ms var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-new(root) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

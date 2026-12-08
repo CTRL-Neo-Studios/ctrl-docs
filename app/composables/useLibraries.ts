@@ -6,6 +6,7 @@ export const indexLabel = (n: number) => String(n).padStart(2, '0')
 /**
  * Libraries are the top-level content folders, in navigation order.
  * Their metadata (`tagline`, `language`, `repo`) comes from each folder's `.navigation.yml`.
+ * A library's mark is the micrographic named after its folder: `public/micro/<folder>.svg`.
  */
 export function useLibraries() {
   const navigation = inject<Ref<ContentNavigationItem[] | undefined>>('navigation')
@@ -19,6 +20,7 @@ export function useLibraries() {
     language: item.language as string,
     repo: item.repo as string,
     index: indexLabel(i + 1),
+    glyph: item.path.slice(1),
     pages: flattenNavigation(item.children),
   })))
 
