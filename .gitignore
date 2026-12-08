@@ -37,3 +37,6 @@ logs
 .wrangler
 .claude
 .agents
+
+added-gitignored-stuff/
+references/
